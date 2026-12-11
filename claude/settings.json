@@ -1,11 +1,4 @@
 {
-  "enabledPlugins": {
-    "notion-workspace-plugin@notion-plugin-marketplace": true
-  },
-  "statusLine": {
-    "type": "command",
-    "command": "bash $HOME/.claude/statusline-command.sh"
-  },
   "hooks": {
     "Notification": [
       {
@@ -66,5 +59,14 @@
         ]
       }
     ]
-  }
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash $HOME/.claude/statusline-command.sh"
+  },
+  "enabledPlugins": {
+    "notion-workspace-plugin@notion-plugin-marketplace": true
+  },
+  "theme": "auto",
+  "model": "sonnet"
 }
