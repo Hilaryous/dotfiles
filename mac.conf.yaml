@@ -11,6 +11,11 @@
       stderr: true
       stdout: true
     -
+      command: brew bundle --file=Brewfile.apps
+      description: Installing Homebrew apps from Brewfile.apps
+      stderr: true
+      stdout: true
+    -
       command: sh ./scripts/mac-post-install.sh
       description: Running --mac-- post installation script (git-lfs, volta)
       stderr: true
@@ -19,3 +24,4 @@
 
 - link:
     ~/Brewfile: Brewfile
+    ~/Brewfile.apps: Brewfile.apps

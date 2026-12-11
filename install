@@ -1,21 +1,30 @@
 #!/usr/bin/env bash
 
-set -e
-
-declare -a DEFAULT_CONFIG_PREFIX
+# Not using `set -e`: each stage runs even if an earlier one fails, so a single
+# broken package doesn't block linking, vf setup, etc. Failures are summarized
+# at the end and reflected in the exit code.
+set -u
 
 CONFIG_PREFIXES=(mac default)
-#CONFIG_PREFIXES=(default)
 CONFIG_SUFFIX=".conf.yaml"
 DOTBOT_DIR="dotbot"
 
 DOTBOT_BIN="bin/dotbot"
 BASEDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-cd "${BASEDIR}"
+cd "${BASEDIR}" || exit 1
 git -C "${DOTBOT_DIR}" submodule sync --quiet --recursive
 git submodule update --init --recursive --quiet "${DOTBOT_DIR}"
 
+failed=()
 for conf in "${CONFIG_PREFIXES[@]}"; do
-  "${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${conf}${CONFIG_SUFFIX}";
+  if ! "${BASEDIR}/${DOTBOT_DIR}/${DOTBOT_BIN}" -d "${BASEDIR}" -c "${conf}${CONFIG_SUFFIX}"; then
+    failed+=("${conf}${CONFIG_SUFFIX}")
+  fi
 done
+
+if [ "${#failed[@]}" -gt 0 ]; then
+  echo
+  echo "These configs had failures: ${failed[*]}"
+  exit 1
+fi

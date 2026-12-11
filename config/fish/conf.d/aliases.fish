@@ -1,0 +1,22 @@
+# Git shortcuts as abbreviations (they expand inline, so you see the real command).
+# The same subcommands also exist in ~/.gitconfig as git st, git co, etc.
+abbr -a ga 'git add'
+abbr -a gap 'git add -p'
+abbr -a gb 'git branch'
+abbr -a gc 'git commit'
+abbr -a gchead 'git commit --amend -CHEAD'
+abbr -a gco 'git checkout'
+abbr -a gcp 'git cherry-pick'
+abbr -a glod 'git log --graph --pretty="%Cgreen%h%Creset%Cblue%d%Creset %Cred%an%Creset: %s"'
+abbr -a glot 'git log --no-merges --pretty="format:%h %s"'
+abbr -a gnap 'git add -N . && git add -p'
+abbr -a gp 'git push'
+abbr -a gpr 'git pull --rebase'
+abbr -a gra 'git rebase --abort'
+abbr -a grc 'git rebase --continue'
+abbr -a gri 'git rebase --interactive'
+abbr -a gst 'git status'
+abbr -a reset-authors 'git commit --amend --reset-author -C HEAD'
+
+abbr -a pg_start 'brew services start postgresql@19'
+abbr -a pg_stop 'brew services stop postgresql@19'

@@ -1,0 +1,3 @@
+# Copy to ~/.config/fish/local.fish for machine-specific settings (gitignored).
+# Example:
+#   set -gx WORK_PROJECT_DIR ~/work

@@ -20,68 +20,40 @@ set --global fish_pager_color_prefix white --bold --underline
 set --global fish_pager_color_progress brwhite --background=cyan
 set --global fish_pager_color_selected_background -r
 
-set -Ux EDITOR nvim
-set -Ux VISUAL nvim
+set -gx EDITOR nvim
+set -gx VISUAL nvim
 
-export GOPATH=$HOME/go
-export GOBIN=$GOPATH/bin
-set PATH $PATH $GOBIN
-
+# Homebrew (must come first so later tools are on PATH)
 if test -x /opt/homebrew/bin/brew
     /opt/homebrew/bin/brew shellenv | source
 else if test -x /usr/local/bin/brew
     /usr/local/bin/brew shellenv | source
 end
 
+set -gx GOPATH $HOME/go
+set -gx GOBIN $GOPATH/bin
+set -gx PYENV_ROOT $HOME/.pyenv
+set -gx VOLTA_HOME $HOME/.volta
+set -gx AWS_SESSION_TOKEN_TTL 36h
 
-export PYENV_ROOT="$HOME/.pyenv"
-set PATH $PYENV_ROOT/bin $PATH
+# Volta last so its node/yarn win over anything else on PATH
+fish_add_path --append $GOBIN
+fish_add_path --prepend $PYENV_ROOT/bin
+fish_add_path --prepend $VOLTA_HOME/bin
 
-# Aliases
 if type -q nvim
-  alias vi='nvim'
-  alias vim='nvim'
-  alias vimdiff="nvim -d"
+    alias vi='nvim'
+    alias vim='nvim'
+    alias vimdiff="nvim -d"
 end
 
-# Git aliases (g-prefix shortcuts; same subcommands are in ~/.gitconfig as git st, git co, etc.)
-if type -q git
-  alias ga='git add'
-  alias gap='git add -p'
-  alias gb='git branch'
-  alias gc='git commit'
-  alias gchead='git commit --amend -CHEAD'
-  alias gco='git checkout '
-  alias gcp='git cherry-pick'
-  alias glod='git log --graph --pretty="%Cgreen%h%Creset%Cblue%d%Creset %Cred%an%Creset: %s"'
-  alias glot='git log --no-merges --pretty=oneline --pretty="format :%h %s"'
-  alias gnap='git add -N . && git add -p'
-  alias gp='git push'
-  alias gpr='git pull --rebase'
-  alias gra='git rebase --abort'
-  alias grc='git rebase --continue'
-  alias gri='git rebase --interactive'
-  alias gst='git status'
-  alias reset-authors='git commit --amend --reset-author -C HEAD'
+if status --is-interactive
+    type -q starship; and starship init fish | source
+    type -q fzf; and fzf --fish | source
+    type -q kitty; and kitty + complete setup fish | source
+    type -q pyenv; and pyenv init - | source
+    type -q rbenv; and rbenv init - fish | source
 end
 
-alias pg_start="brew services start postgresql@19"
-alias pg_stop="brew services stop postgresql@19"
-
-starship init fish | source
-
-# fzf shell integration (Ctrl-T files, Ctrl-R history, Alt-C cd)
-if status --is-interactive; and type -q fzf
-  fzf --fish | source
-end
-
-if type -q kitty
-  kitty + complete setup fish | source
-end
-
-status --is-interactive; and source (pyenv init -|psub)
-status --is-interactive; and rbenv init - fish | source
-set -gx VOLTA_HOME "$HOME/.volta"
-set -gx PATH "$VOLTA_HOME/bin" $PATH
-
-set -x AWS_SESSION_TOKEN_TTL 36h
+# Machine-specific overrides (gitignored); see local.fish.example
+test -f $__fish_config_dir/local.fish; and source $__fish_config_dir/local.fish

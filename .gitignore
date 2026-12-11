@@ -4,3 +4,5 @@ uploads/
 .claude
 config/fish/conf.d/secrets.fish
 config/fish/fish_variables
+config/fish/local.fish
+config/fish/conf.d/virtualfish-loader.fish

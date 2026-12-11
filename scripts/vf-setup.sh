@@ -1,21 +1,34 @@
 #!/bin/bash
+# Set up pyenv's Python and virtualfish. Safe to re-run.
 
-# install pyenv
-if [ ! -f "`which brew`" ]; then
-  brew install pyenv
+PYTHON_VERSION="${PYTHON_VERSION:-3.12.2}"
+
+if [ "$(uname -m)" = "arm64" ]; then
+  BREW_PREFIX="/opt/homebrew"
+else
+  BREW_PREFIX="/usr/local"
 fi
-# install the latest python version with pyenv
-echo 'Installing latest python'
-pyenv install 3.12.2
-# set the latest python version globally with pyenv
-echo 'Setting latest python to global'
-pyenv global 3.12.2
-# install virtual fish
-echo 'Installing virtual fish'
-python -m pip install --quiet virtualfish
-# install python setuptools
-echo 'Installing python setup tools'
-python -m pip install --quiet setuptools
-# setup virtual fish
+export PATH="$BREW_PREFIX/bin:$PATH"
+export PYENV_ROOT="${PYENV_ROOT:-$HOME/.pyenv}"
+export PATH="$PYENV_ROOT/bin:$PYENV_ROOT/shims:$PATH"
+
+if ! command -v pyenv >/dev/null; then
+  echo 'Installing pyenv'
+  brew install pyenv || exit 1
+fi
+
+echo "Installing python $PYTHON_VERSION (skipped if present)"
+pyenv install -s "$PYTHON_VERSION" || exit 1
+
+echo "Setting python $PYTHON_VERSION as global"
+pyenv global "$PYTHON_VERSION"
+
+PY="$PYENV_ROOT/versions/$PYTHON_VERSION/bin/python"
+
+echo 'Installing virtualfish and setuptools'
+"$PY" -m pip install --quiet --disable-pip-version-check virtualfish setuptools || exit 1
+
+# `vf install` generates ~/.config/fish/conf.d/virtualfish-loader.fish
+# (gitignored, since it embeds machine-specific paths)
 echo 'Setting up virtual fish'
-vf install
+PATH="$PYENV_ROOT/versions/$PYTHON_VERSION/bin:$PATH" vf install
