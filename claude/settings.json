@@ -1,8 +1,7 @@
 {
   "hooks": {
-    "Notification": [
+    "UserPromptSubmit": [
       {
-        "matcher": "*",
         "hooks": [
           {
             "type": "command",
@@ -12,38 +11,14 @@
         ]
       }
     ],
-    "PostToolUse": [
+    "Notification": [
       {
-        "matcher": "Write|Edit",
+        "matcher": "permission_prompt|elicitation_dialog",
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.claude/hooks/notify-tool-complete.sh",
+            "command": "$HOME/.claude/hooks/notify.sh",
             "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PostToolUseFailure": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/notify-errors.sh",
-            "timeout": 5
-          }
-        ]
-      }
-    ],
-    "PermissionRequest": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "$HOME/.claude/hooks/notify-permission.sh",
-            "timeout": 3
           }
         ]
       }
@@ -53,8 +28,8 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/.claude/hooks/notify-session-stop.sh",
-            "timeout": 3
+            "command": "$HOME/.claude/hooks/notify.sh",
+            "timeout": 5
           }
         ]
       }

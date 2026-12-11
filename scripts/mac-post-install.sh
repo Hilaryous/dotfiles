@@ -16,3 +16,13 @@ git lfs install
 if command -v volta >/dev/null; then
   volta install node yarn
 fi
+
+# Claude Code hooks notify via terminal-notifier. macOS only lets the user grant
+# notification permission, so send one test notification (once) to trigger the
+# system prompt. If it was previously denied, reset with:
+#   tccutil reset UserNotification fr.julienxx.oss.terminal-notifier
+NOTIFY_MARKER="$HOME/.local/state/dotfiles/terminal-notifier-prompted"
+if command -v terminal-notifier >/dev/null && [ ! -f "$NOTIFY_MARKER" ]; then
+  terminal-notifier -title "Dotfiles" -message "Allow notifications so Claude Code can alert you." -sound Glass
+  mkdir -p "$(dirname "$NOTIFY_MARKER")" && touch "$NOTIFY_MARKER"
+fi
