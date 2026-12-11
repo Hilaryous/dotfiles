@@ -65,12 +65,19 @@ if type -q git
   alias reset-authors='git commit --amend --reset-author -C HEAD'
 end
 
-alias pg_start="launchctl load ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist"
-alias pg_stop="launchctl unload ~/Library/LaunchAgents/homebrew.mxcl.postgresql.plist"
+alias pg_start="brew services start postgresql@19"
+alias pg_stop="brew services stop postgresql@19"
 
 starship init fish | source
 
-kitty + complete setup fish | source
+# fzf shell integration (Ctrl-T files, Ctrl-R history, Alt-C cd)
+if status --is-interactive; and type -q fzf
+  fzf --fish | source
+end
+
+if type -q kitty
+  kitty + complete setup fish | source
+end
 
 status --is-interactive; and source (pyenv init -|psub)
 status --is-interactive; and rbenv init - fish | source
