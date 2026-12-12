@@ -15,6 +15,7 @@ cd dotfiles && ./install
 
 It runs two dotbot configs in order. A failure in one stage does not stop the next; failures are summarized at the end.
 
+0. Before either stage, `scripts/backup-existing.sh` moves any real files that would be linked over (`~/.gitconfig`, `~/.config/nvim`, `~/.claude/settings.json`, ...) into `~/dotfiles-backup-<date>/`. Skip with `DOTFILES_NO_BACKUP=1`.
 1. `mac.conf.yaml`
    - `scripts/mac-pre-install.sh`: installs/updates Homebrew, registers fish in `/etc/shells`, sets it as the login shell
    - `brew bundle` for `Brewfile` (CLI tools, fonts), then `Brewfile.apps` (GUI apps)
