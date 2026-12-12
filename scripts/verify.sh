@@ -23,7 +23,6 @@ volta_wins() { [[ "$(command -v yarn)" == "$HOME/.volta/"* && "$(command -v node
 echo "Shell"
 check "login shell is fish" login_shell_is_fish
 check "fish listed in /etc/shells" grep -qx "$BREW_PREFIX/bin/fish" /etc/shells
-check "virtualfish loader generated" test -f "$HOME/.config/fish/conf.d/virtualfish-loader.fish"
 check "volta's node and yarn come first on PATH" volta_wins
 
 echo "Packages"

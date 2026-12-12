@@ -8,8 +8,6 @@ FILE=$(jq -r '.tool_input.file_path // empty' 2>/dev/null)
 case "$(basename "$FILE")" in
   fish_variables)
     WHY="fish rewrites it itself (universal variables). Set variables in config/fish/config.fish instead." ;;
-  virtualfish-loader.fish)
-    WHY="'vf install' generates it (scripts/vf-setup.sh) and it embeds machine-specific paths." ;;
   Brewfile.lock.json)
     WHY="'brew bundle' generates it. Edit Brewfile or Brewfile.apps instead." ;;
   lazy-lock.json)

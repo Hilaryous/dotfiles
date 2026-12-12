@@ -23,8 +23,8 @@
 - shell:
   - [git submodule update --init --recursive --quiet, Installing submodules]
   -
-    command: sh ./scripts/vf-setup.sh
-    description: Setup pyenv and vf
+    command: sh ./scripts/python-setup.sh
+    description: Install pyenv Python
     stderr: true
     stdout: true
   -

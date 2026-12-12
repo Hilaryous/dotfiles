@@ -81,7 +81,7 @@ if command -v fish >/dev/null; then
 fi
 expect_exit "check-edit ignores other file types" 0 "$PROJ/check-edit.sh" "$(payload "$TMPDIR/notes.txt")"
 
-for f in config/fish/fish_variables config/fish/conf.d/virtualfish-loader.fish Brewfile.lock.json config/nvim/lazy-lock.json; do
+for f in config/fish/fish_variables Brewfile.lock.json config/nvim/lazy-lock.json; do
   expect_exit "block-generated blocks $f" 2 "$PROJ/block-generated.sh" "$(payload "/repo/$f")"
 done
 expect_exit "block-generated allows normal files" 0 "$PROJ/block-generated.sh" "$(payload "/repo/config/fish/config.fish")"

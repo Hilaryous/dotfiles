@@ -21,7 +21,7 @@ It runs two dotbot configs in order. A failure in one stage does not stop the ne
    - `scripts/mac-post-install.sh`: `git lfs install`, Node and yarn via Volta
 2. `default.conf.yaml`
    - symlinks configs into `~` and `~/.config`
-   - `scripts/vf-setup.sh`: pyenv Python + virtualfish (`PYTHON_VERSION` env var overrides the version)
+   - `scripts/python-setup.sh`: pyenv Python (`PYTHON_VERSION` env var overrides the version)
    - installs TPM (tmux plugin manager)
 
 To run a single stage: `dotbot/bin/dotbot -d . -c mac.conf.yaml` (or `default.conf.yaml`).

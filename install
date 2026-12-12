@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 # Not using `set -e`: each stage runs even if an earlier one fails, so a single
-# broken package doesn't block linking, vf setup, etc. Failures are summarized
+# broken package doesn't block linking, Python setup, etc. Failures are summarized
 # at the end and reflected in the exit code.
 set -u
 
