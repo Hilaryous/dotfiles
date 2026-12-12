@@ -11,7 +11,7 @@
       stderr: true
       stdout: true
     -
-      command: brew bundle --file=Brewfile.apps
+      command: '[ -n "$DOTFILES_SKIP_APPS" ] && echo "DOTFILES_SKIP_APPS set: skipping Brewfile.apps" || brew bundle --file=Brewfile.apps'
       description: Installing Homebrew apps from Brewfile.apps
       stderr: true
       stdout: true

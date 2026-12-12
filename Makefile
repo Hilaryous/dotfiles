@@ -1,4 +1,4 @@
-.PHONY: lint test-hooks verify profile-startup brew-check brew-cleanup
+.PHONY: lint test-hooks test-vm verify profile-startup brew-check brew-cleanup
 
 lint:
 	shellcheck install scripts/*.sh claude/hooks/*.sh .claude/hooks/*.sh
@@ -7,6 +7,11 @@ lint:
 # Dry-run the Claude Code notification hook against sample payloads
 test-hooks:
 	bash scripts/test-hooks.sh
+
+# Run ./install in a throwaway macOS VM (needs Tart; first run downloads ~25 GB).
+# Pass flags with ARGS, e.g. make test-vm ARGS="--twice --no-apps"
+test-vm:
+	bash scripts/test-in-vm.sh $(ARGS)
 
 # Check this machine is set up as the dotfiles expect (macOS)
 verify:

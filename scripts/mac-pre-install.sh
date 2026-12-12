@@ -33,7 +33,7 @@ fi
 
 if [ "$SHELL" != "$FISH_BIN" ]; then
   echo 'Changing default shell to fish, this will require a password'
-  chsh -s "$FISH_BIN"
+  sudo chsh -s "$FISH_BIN" "$USER"
 else
   echo "Shell already set to fish, skipping."
 fi
