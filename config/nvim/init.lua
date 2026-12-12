@@ -9,6 +9,9 @@ local function load_module(module_name)
     return mod
 end
 
+-- Leader must be set before lazy.nvim loads any plugin
+vim.g.mapleader = " "
+
 -- Load modules with error handling
 load_module('config.lazy')
 load_module('settings')

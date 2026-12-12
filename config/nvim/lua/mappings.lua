@@ -13,11 +13,7 @@ vim.keymap.set('n', '<Right>', ':echoe "Use l"<CR>', { noremap = true })
 vim.keymap.set('n', '<Up>', ':echoe "Use k"<CR>', { noremap = true })
 vim.keymap.set('n', '<Down>', ':echoe "Use j"<CR>', { noremap = true })
 
--- Quicker window movement
-vim.keymap.set('n', '<C-j>', '<C-w>j', { noremap = true })
-vim.keymap.set('n', '<C-k>', '<C-w>k', { noremap = true })
-vim.keymap.set('n', '<C-h>', '<C-w>h', { noremap = true })
-vim.keymap.set('n', '<C-l>', '<C-w>l', { noremap = true })
+-- Window movement (<C-h/j/k/l>) is handled by vim-tmux-navigator
 
 -- Vim tab navigation
 vim.keymap.set('n', 'th', ':tabfirst<CR>', { noremap = true })

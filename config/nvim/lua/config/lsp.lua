@@ -21,8 +21,8 @@ function M.setup()
 
   vim.lsp.enable({ 'ts_ls', 'html', 'cssls', 'jsonls', 'lua_ls', 'eslint' })
 
-  vim.keymap.set('n', '[d', vim.diagnostic.goto_prev, { silent = true })
-  vim.keymap.set('n', ']d', vim.diagnostic.goto_next, { silent = true })
+  vim.keymap.set('n', '[d', function() vim.diagnostic.jump({ count = -1 }) end, { silent = true })
+  vim.keymap.set('n', ']d', function() vim.diagnostic.jump({ count = 1 }) end, { silent = true })
 end
 
 return M

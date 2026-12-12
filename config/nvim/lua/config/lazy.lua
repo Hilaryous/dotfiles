@@ -64,10 +64,10 @@ require("lazy").setup({
     config = function()
       require("conform").setup({
         formatters_by_ft = {
-          javascript = { "eslint", "prettier" },
-          typescript = { "eslint", "prettier" },
-          javascriptreact = { "eslint", "prettier" },
-          typescriptreact = { "eslint", "prettier" },
+          javascript = { "prettier" },
+          typescript = { "prettier" },
+          javascriptreact = { "prettier" },
+          typescriptreact = { "prettier" },
           css = { "prettier" },
           html = { "prettier" },
           json = { "prettier" },
@@ -117,16 +117,26 @@ require("lazy").setup({
     "nvim-treesitter/nvim-treesitter",
     build = ":TSUpdate",
     config = function()
-      require("nvim-treesitter").setup({
-        ensure_installed = {
-          "javascript", "typescript", "tsx",
+      -- nvim-treesitter's `main` branch: install parsers explicitly (needs the
+      -- tree-sitter CLI, see Brewfile) and start highlighting per filetype.
+      require("nvim-treesitter").install({
+        "javascript", "typescript", "tsx",
+        "html", "css", "json", "graphql", "pug", "xml", "lua",
+      })
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = {
+          "javascript", "javascriptreact", "typescript", "typescriptreact",
           "html", "css", "json", "graphql", "pug", "xml", "lua",
         },
+        callback = function() pcall(vim.treesitter.start) end,
       })
     end,
   },
   { "mattn/emmet-vim" },
-  { "iamcco/markdown-preview.nvim" },  -- md preview
+  {
+    "iamcco/markdown-preview.nvim",
+    build = function() vim.fn["mkdp#util#install"]() end,
+  },  -- md preview
 
   -- Theme
   {

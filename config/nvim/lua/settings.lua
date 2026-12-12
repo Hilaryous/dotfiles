@@ -1,5 +1,4 @@
--- Leader
-vim.g.mapleader = " "
+-- Leader (mapleader itself is set in init.lua, before plugins load)
 vim.keymap.set('n', ',', '<Space>', { noremap = true })
 
 vim.o.backup = false -- No backup files
@@ -74,8 +73,6 @@ vim.api.nvim_create_autocmd({"FileType"}, {
     pattern = "qf",
     command = "setlocal wrap"
 })
-
-vim.keymap.set('n', 'K', vim.lsp.buf.hover, { silent = true })
 
 vim.o.updatetime = 500
 
