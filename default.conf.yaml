@@ -2,14 +2,12 @@
     link:
       create: true
       relink: true
-      force: true
 
 - clean: ["~"]
 
 - link:
     ~/.gitconfig: config/.gitconfig
     ~/.tmux.conf: tmux.conf
-    ~/.gitignore: .gitignore
     ~/.config:
       glob: true
       path: config/*
@@ -20,10 +18,6 @@
     ~/.claude:
       glob: true
       path: claude/*
-      create: true
-    ~/.git-hooks:
-      glob: true
-      path: git/hooks/*
       create: true
 
 - shell:

@@ -1,17 +1,15 @@
 [color]
   ui = auto
 [core]
-  excludesfile = ~/.gitignore
   editor = nvim
-  whitespace = warn
   autocrlf = input
-	hooksPath = /Users/hilarydenton/.git-hooks
+  hooksPath = ~/.git-hooks
 [diff]
   algorithm = patience
 [fetch]
   prune = true
-[include]
-  path = ~/.gitconfig.local
+[init]
+  defaultBranch = main
 [interactive]
   singlekey = true
 [merge]
@@ -23,12 +21,13 @@
 [user]
   name = Hilary Denton
   email = 5042071+Hilaryous@users.noreply.github.com
-[init]
-	defaultBranch = main
-                                                                                        [diff "lfs"]
-	textconv = cat
+[diff "lfs"]
+  textconv = cat
 [filter "lfs"]
-	required = true
-	clean = git-lfs clean -- %f
-	smudge = git-lfs smudge -- %f
-	process = git-lfs filter-process
+  required = true
+  clean = git-lfs clean -- %f
+  smudge = git-lfs smudge -- %f
+  process = git-lfs filter-process
+# Machine-specific overrides (keep last so it wins over everything above)
+[include]
+  path = ~/.gitconfig.local

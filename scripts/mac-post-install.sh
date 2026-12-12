@@ -9,7 +9,8 @@ else
 fi
 export PATH="$HOME/.volta/bin:$BREW_PREFIX/bin:$PATH"
 
-# git-lfs: install the global git filters
+# git-lfs: install the global git filters (hooks go in core.hooksPath)
+mkdir -p "$HOME/.git-hooks"
 git lfs install
 
 # Node + yarn via Volta (instead of Homebrew's yarn/node)

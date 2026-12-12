@@ -1,0 +1,7 @@
+# Global gitignore (linked to ~/.config/git/ignore, which git reads by default)
+.DS_Store
+*.swp
+.python-version
+uploads/
+.cursor
+.claude/settings.local.json
