@@ -50,9 +50,8 @@ end
 if status --is-interactive
     type -q starship; and starship init fish | source
     type -q fzf; and fzf --fish | source
-    type -q kitty; and kitty + complete setup fish | source
-    type -q pyenv; and pyenv init - | source
-    type -q rbenv; and rbenv init - fish | source
+    type -q pyenv; and pyenv init - --no-rehash | source
+    type -q rbenv; and rbenv init - --no-rehash fish | source
 end
 
 # Machine-specific overrides (gitignored); see local.fish.example

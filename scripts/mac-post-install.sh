@@ -27,3 +27,15 @@ if command -v terminal-notifier >/dev/null && [ ! -f "$NOTIFY_MARKER" ]; then
   terminal-notifier -title "Dotfiles" -message "Allow notifications so Claude Code can alert you." -sound Glass
   mkdir -p "$(dirname "$NOTIFY_MARKER")" && touch "$NOTIFY_MARKER"
 fi
+
+# kitty's fish completions are static; generate them once instead of running
+# `kitty +complete setup fish` (~50 ms) on every shell start. Output is gitignored.
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
+if command -v kitty >/dev/null; then
+  mkdir -p "$REPO/config/fish/completions"
+  kitty +complete setup fish > "$REPO/config/fish/completions/kitty.fish"
+  # fish autoloads completions by command name; the script covers all three
+  for cmd in kitten clone-in-kitty; do
+    cp "$REPO/config/fish/completions/kitty.fish" "$REPO/config/fish/completions/$cmd.fish"
+  done
+fi
