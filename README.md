@@ -29,7 +29,7 @@ To run a single stage: `dotbot/bin/dotbot -d . -c mac.conf.yaml` (or `default.co
 ## Manual steps after the first install
 
 - System Settings → Privacy & Security → App Management: allow your terminal (needed for `brew install --adopt` of apps you installed by hand)
-- Click **Allow** on the terminal-notifier notification prompt that `./install` triggers (used by Claude Code hooks). If you denied it earlier: `tccutil reset UserNotification fr.julienxx.oss.terminal-notifier`, delete `~/.local/state/dotfiles/terminal-notifier-prompted`, and re-run `scripts/mac-post-install.sh`
+- Click **Allow** on the terminal-notifier notification prompt that `./install` triggers (used by Claude Code hooks). If you denied it earlier, enable it in System Settings → Notifications → terminal-notifier, delete `~/.local/state/dotfiles/terminal-notifier-prompted`, and re-run `scripts/mac-post-install.sh`
 - In tmux, press `prefix + I` to install plugins
 - Create local, untracked config as needed:
   - `config/fish/conf.d/secrets.fish` from `secrets.fish.example`

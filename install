@@ -23,8 +23,12 @@ for conf in "${CONFIG_PREFIXES[@]}"; do
   fi
 done
 
+echo
+echo "Verifying setup..."
+bash "${BASEDIR}/scripts/verify.sh" || failed+=("verify")
+
 if [ "${#failed[@]}" -gt 0 ]; then
   echo
-  echo "These configs had failures: ${failed[*]}"
+  echo "These stages had failures: ${failed[*]}"
   exit 1
 fi

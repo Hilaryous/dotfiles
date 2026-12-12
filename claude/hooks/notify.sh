@@ -61,7 +61,10 @@ if [ -n "${TMUX_PANE:-}" ] && command -v tmux >/dev/null; then
 fi
 
 # 2. Only interrupt with a macOS notification if kitty isn't in front
-if lsappinfo info -only name "$(lsappinfo front)" 2>/dev/null | grep -qi 'kitty'; then
+# (CLAUDE_NOTIFY_FRONT_APP overrides detection; CLAUDE_NOTIFY_DRY_RUN=1 prints
+# instead of notifying. Both exist for scripts/test-hooks.sh.)
+FRONT_APP="${CLAUDE_NOTIFY_FRONT_APP:-$(lsappinfo info -only name "$(lsappinfo front)" 2>/dev/null)}"
+if grep -qi 'kitty' <<<"$FRONT_APP"; then
   exit 0
 fi
 
@@ -71,6 +74,10 @@ ARGS=(-title "$TITLE" -message "$MESSAGE" -group "claude-$SESSION" -activate net
 if [ -n "$WINDOW_ID" ]; then
   ARGS+=(-execute "$(command -v tmux) select-window -t '$WINDOW_ID' \; select-pane -t '$TMUX_PANE'")
 fi
-terminal-notifier "${ARGS[@]}"
+if [ -n "${CLAUDE_NOTIFY_DRY_RUN:-}" ]; then
+  echo "NOTIFY ${ARGS[*]}"
+else
+  terminal-notifier "${ARGS[@]}"
+fi
 
 exit 0
