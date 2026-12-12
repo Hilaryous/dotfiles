@@ -5,7 +5,8 @@
 
 HOOK="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/claude/hooks/notify.sh"
 export CLAUDE_NOTIFY_DRY_RUN=1
-export TMPDIR="$(mktemp -d)"
+TMPDIR="$(mktemp -d)"
+export TMPDIR
 unset TMUX_PANE
 trap 'rm -rf "$TMPDIR"' EXIT
 

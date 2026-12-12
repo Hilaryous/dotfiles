@@ -32,12 +32,12 @@ check "Brewfile.apps satisfied" brew bundle check --file="$REPO/Brewfile.apps"
 check "git-lfs filters installed" git config --global --get filter.lfs.clean
 
 echo "Links"
-check "~/.gitconfig linked into repo" is_link_into_repo "$HOME/.gitconfig"
-check "~/.tmux.conf linked into repo" is_link_into_repo "$HOME/.tmux.conf"
-check "~/.config/nvim linked into repo" is_link_into_repo "$HOME/.config/nvim"
-check "~/.config/fish linked into repo" is_link_into_repo "$HOME/.config/fish"
-check "~/.claude/settings.json linked into repo" is_link_into_repo "$HOME/.claude/settings.json"
-check "~/.claude/hooks linked into repo" is_link_into_repo "$HOME/.claude/hooks"
+check ".gitconfig linked into repo" is_link_into_repo "$HOME/.gitconfig"
+check ".tmux.conf linked into repo" is_link_into_repo "$HOME/.tmux.conf"
+check ".config/nvim linked into repo" is_link_into_repo "$HOME/.config/nvim"
+check ".config/fish linked into repo" is_link_into_repo "$HOME/.config/fish"
+check ".claude/settings.json linked into repo" is_link_into_repo "$HOME/.claude/settings.json"
+check ".claude/hooks linked into repo" is_link_into_repo "$HOME/.claude/hooks"
 
 echo "tmux"
 check "TPM installed" test -d "$HOME/.tmux/plugins/tpm"
