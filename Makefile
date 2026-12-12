@@ -1,7 +1,7 @@
 .PHONY: lint test-hooks verify profile-startup brew-check brew-cleanup
 
 lint:
-	shellcheck install scripts/*.sh claude/hooks/*.sh
+	shellcheck install scripts/*.sh claude/hooks/*.sh .claude/hooks/*.sh
 	for f in config/fish/config.fish config/fish/conf.d/aliases.fish; do fish --no-execute $$f; done
 
 # Dry-run the Claude Code notification hook against sample payloads

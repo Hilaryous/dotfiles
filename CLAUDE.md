@@ -27,3 +27,7 @@ Personal macOS dotfiles managed with [dotbot](https://github.com/anishathalye/do
 
 ## Claude Code notifications
 `claude/hooks/notify.sh` is deliberately quiet: tmux bell for in-terminal flagging, a macOS notification only when kitty isn't frontmost, and only for permission prompts or turns of 60s or more. Keep it that way; run `make test-hooks` after changing it.
+
+## Project hooks (`.claude/settings.json`)
+- `.claude/hooks/check-edit.sh` lints `.sh` and `.fish` files right after edits (and runs `make test-hooks` when the notification hook changes). Fix what it reports in the same turn.
+- `.claude/hooks/block-generated.sh` blocks edits to generated files (`fish_variables`, `virtualfish-loader.fish`, `Brewfile.lock.json`, `lazy-lock.json`). If you're blocked, edit the source of truth instead.
