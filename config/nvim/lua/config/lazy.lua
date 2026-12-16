@@ -127,6 +127,7 @@ require("lazy").setup({
         pattern = {
           "javascript", "javascriptreact", "typescript", "typescriptreact",
           "html", "css", "json", "graphql", "pug", "xml", "lua",
+          "ruby",
         },
         callback = function() pcall(vim.treesitter.start) end,
       })
