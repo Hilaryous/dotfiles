@@ -18,10 +18,16 @@
     ~/.claude:
       glob: true
       path: claude/*
+      # settings.json is per-machine (work tools add their own hooks to it),
+      # so it's seeded once below instead of linked.
+      exclude: [claude/settings.json]
       create: true
 
 - shell:
   - [git submodule update --init --recursive --quiet, Installing submodules]
+  -
+    command: '[ -e ~/.claude/settings.json ] || cp claude/settings.json ~/.claude/settings.json'
+    description: Seed ~/.claude/settings.json if missing
   -
     command: sh ./scripts/python-setup.sh
     description: Install pyenv Python

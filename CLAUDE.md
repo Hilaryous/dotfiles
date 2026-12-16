@@ -4,7 +4,7 @@ Personal macOS dotfiles managed with [dotbot](https://github.com/anishathalye/do
 
 ## Layout
 - `./install` runs `mac.conf.yaml` then `default.conf.yaml`. Each stage runs even if an earlier one fails.
-- `config/*` is linked into `~/.config`; `claude/*` is linked into `~/.claude` (global Claude Code settings and hooks, not this repo's `.claude/`).
+- `config/*` is linked into `~/.config`; `claude/*` is linked into `~/.claude` (global Claude Code hooks and statusline, not this repo's `.claude/`), except `claude/settings.json`: it's copied once if `~/.claude/settings.json` is missing, because each machine keeps its own (work tools add hooks to it). After renaming or removing a hook script, update `~/.claude/settings.json` on each machine; `make verify` flags hooks that point at missing scripts.
 - `scripts/` holds install helpers plus `verify.sh` and `test-hooks.sh`.
 
 ## Where things go

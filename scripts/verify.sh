@@ -17,6 +17,13 @@ check() { # check "description" command...
   fi
 }
 is_link_into_repo() { [ -L "$1" ] && [[ "$(readlink "$1")" == "$REPO"* ]]; }
+# Every $HOME/... script that ~/.claude/settings.json runs must exist (it's per-machine, not linked,
+# so it can go stale when hook scripts in the repo are renamed or removed).
+claude_hooks_exist() {
+  local p
+  while read -r p; do [ -e "${p/\$HOME/$HOME}" ] || return 1
+  done < <(jq -r '.. | .command? // empty' "$HOME/.claude/settings.json" | grep -o '\$HOME/[^ ]*')
+}
 login_shell_is_fish() { [[ "$(dscl . -read "$HOME" UserShell 2>/dev/null | awk '{print $2}')" == */fish ]]; }
 volta_wins() { [[ "$(command -v yarn)" == "$HOME/.volta/"* && "$(command -v node)" == "$HOME/.volta/"* ]]; }
 
@@ -35,7 +42,8 @@ check ".gitconfig linked into repo" is_link_into_repo "$HOME/.gitconfig"
 check ".tmux.conf linked into repo" is_link_into_repo "$HOME/.tmux.conf"
 check ".config/nvim linked into repo" is_link_into_repo "$HOME/.config/nvim"
 check ".config/fish linked into repo" is_link_into_repo "$HOME/.config/fish"
-check ".claude/settings.json linked into repo" is_link_into_repo "$HOME/.claude/settings.json"
+check ".claude/settings.json exists" test -f "$HOME/.claude/settings.json"
+check ".claude/settings.json hooks all exist" claude_hooks_exist
 check ".claude/hooks linked into repo" is_link_into_repo "$HOME/.claude/hooks"
 
 echo "tmux"

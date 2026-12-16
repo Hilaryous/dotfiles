@@ -16,6 +16,7 @@ echo real > "$FAKE/.gitconfig"
 echo real > "$FAKE/.aws/config"
 echo real > "$FAKE/.config/nvim/init.lua"
 echo real > "$FAKE/.claude/settings.json"
+echo real > "$FAKE/.claude/statusline-command.sh"
 ln -s "$FAKE/target" "$FAKE/.config/fish"     # already a symlink: must be left alone
 
 HOME="$FAKE" bash "$SCRIPT" >/dev/null
@@ -32,7 +33,9 @@ skip_flag_works() { HOME="$FAKE" DOTFILES_NO_BACKUP=1 bash "$SCRIPT" | grep -q "
 check "real ~/.gitconfig moved to backup" moved .gitconfig
 check "real ~/.aws/config moved to backup" moved .aws/config
 check "real ~/.config/nvim directory moved with contents" moved .config/nvim/init.lua
-check "real ~/.claude/settings.json moved to backup" moved .claude/settings.json
+check "real ~/.claude/statusline-command.sh moved to backup" moved .claude/statusline-command.sh
+check "real ~/.claude/settings.json left in place" test -f "$FAKE/.claude/settings.json"
+check "~/.claude/settings.json not backed up" absent_from_backup .claude/settings.json
 check "existing symlink left alone" test -L "$FAKE/.config/fish"
 check "missing paths are not created" absent_from_backup .tmux.conf
 check "second run is a no-op" second_run_is_noop

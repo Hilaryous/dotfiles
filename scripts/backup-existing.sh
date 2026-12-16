@@ -22,7 +22,11 @@ backup "$HOME/.gitconfig"
 backup "$HOME/.tmux.conf"
 for src in "$REPO"/config/*; do backup "$HOME/.config/$(basename "$src")"; done
 for src in "$REPO"/aws/*;    do backup "$HOME/.aws/$(basename "$src")"; done
-for src in "$REPO"/claude/*; do backup "$HOME/.claude/$(basename "$src")"; done
+for src in "$REPO"/claude/*; do
+  # settings.json is seeded, not linked (see default.conf.yaml), so leave the real one alone
+  [ "$(basename "$src")" = settings.json ] && continue
+  backup "$HOME/.claude/$(basename "$src")"
+done
 
 if [ "$moved" -gt 0 ]; then
   echo "Backed up $moved existing item(s) to $BACKUP"
